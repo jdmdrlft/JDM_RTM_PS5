@@ -1,0 +1,158 @@
+JDM - RTM PS5
+Version for the native PS5 edition of GTA V 1.73 (PPSA01721 / PPSA03420, 01.011.001). Separate from JDM - RTM (PS4).
+
+Made by jdm_drlft
+
+PS5 part
+  FC-PS5, by So9aa (@funcult), based on Arise - RTM: https://github.com/So9aa/FC-PS5
+    Function addresses, outfit layout, script program table and the "game thread lane" (backend/Core/ScriptThread.cs, renamed).
+    MIT License (notice at the end of this file).
+  GTA-V-MOD-MENU-PS5-JAILBROKEN, by tuffuserofpython: https://github.com/tuffuserofpython/GTA-V-MOD-MENU-PS5-JAILBROKEN
+    Its list of native addresses was used to check the ones above and to add the ones that were missing.
+    Only names and addresses are used, no code of it is included (that project is GPL-3.0).
+  ps5debug-NG, by OpenSourcerer (OSR) and Pharaoh2k: https://github.com/Pharaoh2k/ps5debug-NG (GPL-3.0)
+      The payload this tool talks to. It is NOT included: get it from its own page.
+
+Based on Arise - RTM v2.0.0, by yAmethxst
+  Repository:  https://github.com/Amethxst/Arise-RTM-GTAV-PS4
+  Release:     https://github.com/Amethxst/Arise-RTM-GTAV-PS4/releases/tag/v2.0.0
+  Website:     https://amethxst.dev
+  X:           https://x.com/yAmethxst
+  Discord:     https://amethxst.dev/discord
+  Used under the MIT License (notice at the end of this file). What changes in each version is in CHANGELOG.
+
+Names tab
+  By jdm_drlft. It reads and writes the names of the organization, office, MC club, clubhouse, yacht, nightclub,
+  acid lab and mansion pets, with a preview of colours, styles, sizes and symbols.
+  Under the MIT License (see LICENSE).
+  It uses the name data of the guide at https://amethxst.dev/gta-name (rules and the HUD colour table) and the list
+  of image tags "GTA V PC Modded Outfit Name Image Tags" compiled by Max1382 (https://github.com/Max1382/GTA-V-Modded-Outfit-Names-,
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/; only the image sources of its examples are used).
+
+Vehicle tab
+  By jdm_drlft (under the MIT License). It edits the look of the car you drive and what the garage
+  keeps of it. It would not exist without the work and the data of the people below; see "Images and data of the Vehicle tab".
+
+License
+  The code of this tool is under the MIT License (see LICENSE). If you reuse it, keep the copyright notices.
+  The third-party material below keeps its own terms.
+
+
+Third-party material
+--------------------
+
+Protocol of the payload
+  The commands of ps4debug, by golden (jogolden): https://github.com/jogolden/ps4debug, which ps5debug-NG keeps. The client of this
+  program (backend/Network) is its own since 0.8.0. Versions up to 0.7.0 included libdebug, the C# client library of that project.
+
+Images and data of the Vehicle tab
+----------------------------------
+
+Pictures (chameleon paints, wheels and number plates)
+  By XB36Hazard, author of the GTA V Save Editor. They are cropped from screenshots of the galleries of that editor, which is also where the
+  names and the groups of the colours (Chrome, Hidden, Matte, Metallic, Metals, Other, Rim, Util, Worn), the names of the wheels and the order of
+  the plates come from. They are not made by jdm_drlft. They were cropped, and from the chameleon pictures the badge of the editor and its faint
+  watermark text were removed. They are inside JDM - RTM PS5.exe (resource jdm_wheels) and are used only as pictures of the options. All rights on
+  them belong to their author; if he asks for them to be removed, they will be.
+
+Garage slot layout
+  How the personal vehicles are found in the script globals (the table of global pages, the list of known array starts, the cell of the model
+  and the cell of the plate) was learnt by reading the code of the Seren plugin (Serendipity GTAO Mod Menu). No code of it is included. The names,
+  the starts and the sizes of the garages of the Garage Editor tab (and the place of the garage map in the script globals) and the
+  way a new saved car is created (the start values of the cells of a slot, the model stat of the slot, the garage map and its packed stats) were learnt
+  from the same plugin as data of the game. No code of it is included. The rest of the cells (plate style, colours, wheels, tint, RGB values) were found with the Garage Slot tool of this program.
+
+Tattoos
+  Unlock all tattoos and the Tattoo Editor tab work like the ones of the Seren plugin: which stats it writes (MPx_TATTOO_FM_UNLOCKS, _VIEWED and
+  _CURRENT), the bit of each shop tattoo (its place in the shop + 129), how the torso is split by update group, and the address of the text native
+  (GET_FILENAME_FOR_AUDIO_CONVERSATION, 0x9E0A80; the Velora table had it wrong) were learnt by reading the code of that plugin. No code of it is included.
+  The conditions of the award tattoos and the list of tattoo pictures (tattoo_images/index.txt) come from the GTA wiki:
+  https://gta.fandom.com/wiki/Tattoo_Parlors/GTA_Online (its own terms). The pictures are not part of the program.
+  English names, labels and prices of the tattoos by overlay: https://github.com/root-cause/v-tattoos (its own terms), and the prices of
+  pedOverlayCollections.json of https://github.com/DurtyFree/gta-v-data-dumps. They are in tattoo_images/pictures.txt, not in the program.
+  Tattoo artwork with a clear background (tattoo_images/art): https://www.fivemad.com/tools/decorations, the work of fivemad.com.
+  It is downloaded by each user for their own use with tattoo_images/download_fivemad.ps1 and is not part of the program.
+  The bits, labels and overlays of the 67 base tattoos were read from the decompiled tattoo_shop script of the game:
+  https://github.com/calamity-inc/GTA-V-Decompiled-Scripts. Only that data is in the program, no code of the script.
+
+Stats options
+  Max CEO cash, Arena lvl 1000 and Unlock Pegasus write the stats and packed stats of the matching options of the Seren plugin,
+  read from its code (the names and values only; no code of it is included). The office cash rules (packed int 7666) were checked in
+  the decompiled freemode and am_mp_property_int scripts.
+  Unlock all writes the stats of the Recovery (unlock all) of the Explosive SPRX mod menu, read from the menu file (the names and values
+  only, without the ones that can break a character; no code of it is included). Its skills and clothes are the "Max All Skills" and
+  "All clothes" of the Seren plugin, read from its code (names, indexes and values only).
+  Unlock properties is the "Own All Property Slots" of the Seren plugin, and Give all weapons and Max ammo are its "Edit weapons"
+  options (the stats, indexes, values and natives they use, read from its code; no code of it is included).
+  Arena lvl 1000 writes the values of the "Arena tier level 1000" of the Explosive SPRX mod menu, read from the menu file. The custom paint cells of a saved car (cells 71-73,
+  bits 12 and 13 of cell 77) were read from the decompiled freemode script.
+
+Colours
+  Names, order and RGB values of the 161 base colours: the vehicleColors.json of https://github.com/DurtyFree/gta-v-data-dumps (it keeps its
+  own terms). The names of the car models shown by the Garage Editor tab and
+  the number of mod options of each model come from the vehicles.json and the vehicleModKits.json of the same repository. Chameleon paint numbers (161-222): GTA Wiki, "Vehicle Customization in GTA V / Respray Colors".
+  Diamonds (colours not obtainable in a category): the sheet "Color Shenanigans" by Official Nugzz Crew (https://linktr.ee/Officialnugzzcrew;
+  shout outs in the sheet to HighDutchMan89, 420Corruption and Fam Bam).
+
+Horns and plates
+  Indexes and names of the first 35 horns: RAGE Multiplayer Wiki, "Vehicle Mods" (https://wiki.rage.mp/wiki/Vehicle_Mods).
+  Names of horns 36 to 58: GTA Wiki, https://gta.fandom.com/wiki/Vehicle_Customization_in_GTA_V/Horns (its own terms).
+
+Vehicle pictures (vehicle_images)
+  106 pictures from the FiveM documentation: https://docs.fivem.net/docs/game-references/vehicle-references/vehicle-models/
+  They were resized and converted to JPG. They keep the terms of their authors.
+  17 more from "Vehicle references and renders" of ArchiVe, L7Y.Media (https://archive.l7y.media): caracara3, cartuccia, driftcoquette,
+  driftdominator8, driftelegy, estride, hauler2, horus, laufer, lrcgt, merula, phantom3, polignus, trailerlarge, trailersmall2, velenogt and warden.
+  One more list of horns: https://thegta.wiki/wiki/vehicle-customization-in-gta-v/horns/
+
+Vehicles of the 1.73 update
+  Names: https://www.gtabase.com and https://bo3.gg. Internal names checked against the scripts of
+  https://github.com/calamity-inc/GTA-V-Decompiled-Scripts. Only names are used, no code.
+
+Livery pictures
+  Downloaded by each user from the GTA Wiki (gta.wiki, or gta.fandom.com if it does not answer); credit to its contributors.
+  They are not included. English names (livery_labels.txt): v-labels by root-cause.
+
+Tattoo names (tattoo_names.txt)
+  English names: v-labels by root-cause. Terrorbyte interiors and tire designs: read in the decompiled scripts of calamity-inc.
+
+Packed stats (packed_list.txt)
+  Numbers and names: the thread "Packed Stats (Int & Bool) Collection Thread" of UnKnoWnCheaTs, started by CheatChris, with posts of
+  ShinyWasabi, Chris4evr, Malisa, vbobs, ImagineNothing, Moysha, PazzoG, AstralTaurus and MrLiteX (career progress: ShinyWasabi): https://www.unknowncheats.me/forum/grand-theft-auto-v/578963-packed-stats-int-bool-collection-thread.html
+
+Heist Editor, Stats Editor and Money
+  Names and types of the statistics: the mp_stats.json of https://vespura.com/fivem/gta-stats, and the list of the statistics screen in
+  https://gta.fandom.com/wiki/Statistics_in_GTA_Online (its own terms). Name of the first person time: https://www.bilibili.com/opus/1143026234968506376.
+  Values of the Cayo Perico and Diamond Casino boards: https://pastebin.com/3PwcyxD3 and https://pastebin.com/6SuvykZy. The
+  values of the four heists (Kortz Center included), the place of the bag size and the way the pending money is written (the 64-bit function
+  of the stats) were read from the code of the Seren plugin (Serendipity GTAO Mod Menu). Only names, values and addresses are used, no code.
+  Names and payouts of the Kortz Center paintings: https://gta.wiki/w/Scope_Out_Kortz_Center.
+
+Trademarks
+  Grand Theft Auto, GTA, Rockstar Games and PlayStation are trademarks of their respective owners.
+  This tool is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Sony.
+
+MIT notice of Arise - RTM and FC-PS5
+------------------------------------
+
+MIT License
+
+Copyright (c) 2026 yAmethxst
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
