@@ -1,7 +1,7 @@
 # JDM - RTM PS5
 
 Desktop tool for the native PS5 edition of GTA V 1.73, for Windows and Mac.
-Version 0.8.2 beta, made by **jdm_drlft**.
+Version 0.9.5 beta, made by **jdm_drlft**.
 
 This is a separate program from JDM - RTM (PS4). It does not work with the PS4 edition or with any other game version.
 
@@ -42,12 +42,12 @@ folder and the tool sends it to the ELF loader.
 
 | Tab | What it does |
 | --- | --- |
-| Main | The 20 outfits (name, components, import and export), weapons and ammo, teleport, Fast run, Max stats, K/D, LS Car Meet, Arena War, CEO cash, Pegasus, Unlock all and properties |
+| Main | The 20 outfits (name, components, import and export, show the ones the game hides), weapons and ammo, teleport, Fast run, Max stats, Max health, K/D, LS Car Meet, Arena War, CEO cash, Pegasus, Unlock all and properties |
 | Names | Names of the organization, office, MC, clubhouse, yacht, nightclub, acid lab and pets, with a preview |
 | Vehicle | Colours, parts, wheels, tire design, liveries with pictures, neons, plate and saving to the garage |
-| Garage Editor | The same for saved cars, garage import and export, and modded interiors for the Terrorbyte, Avenger and MOC |
-| Tattoo Editor | Every tattoo, named in the language of your computer and in English |
-| Heist Editor | Cayo Perico, Diamond Casino, Doomsday, apartment heists, Kortz Center and other jobs |
+| Garage Editor | The same for saved cars, blank or custom plates on all of them at once (BLANK ALL, NAME PRESET), Save all cars, Restore cars, garage import and export, and modded interiors for the Terrorbyte, Avenger and MOC |
+| Tattoo Editor | Every tattoo, named in the language of your computer and in English. Import and export of presets (.json) |
+| Heist Editor | Cayo Perico, Diamond Casino, Doomsday, apartment heists, Kortz Center, other jobs, supplies and cooldowns |
 | Stats Editor | Stats by group, 1536 packed stats and Career Progress |
 | Money-Rank | Money, rank and RP |
 | Debug | Checks and your own lists of stats |
@@ -66,7 +66,7 @@ On Windows they are kept in the folder of the program. On Mac, in `~/Library/App
 ## Status
 
 This is a beta. On a real PS5 with firmware 14.42, the log confirms: connection, weapons, Unlock all, Pegasus,
-properties, Fast run, K/D, teleport, importing vehicles and outfits, editing garages, reading tattoos and the Avenger
+properties, Fast run, K/D, teleport, importing vehicles and outfits, editing garages, reading tattoos, money and the Avenger
 interior. Everything else has only been tested with a simulated PS5.
 
 ## Safety and risks
